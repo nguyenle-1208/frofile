@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoAI - Chỉnh sửa ảnh bằng AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>📷 PhotoAI</h1>
+    <div class="top-actions">
+      <button id="openBtn">📂 Mở ảnh</button>
+      <button id="undoBtn" disabled>↶ Hoàn tác</button>
+      <button id="resetBtn" disabled>♻ Đặt lại</button>
+      <button id="downloadBtn" class="primary" disabled>⬇ Tải xuống</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div id="dropZone" class="drop-zone">
+        <p>🖼️ Kéo thả ảnh vào đây</p>
+        <p class="muted">hoặc</p>
+        <button id="pickBtn" class="primary">Chọn ảnh từ máy</button>
+      </div>
+
+      <div id="canvasWrap" class="canvas-wrap hidden">
+        <canvas id="canvas"></canvas>
+        <button id="compareBtn" class="compare">👁 Giữ để xem ảnh gốc</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>🤖 Công cụ AI</h2>
+      <div class="ai-buttons">
+        <button data-ai="enhance">✨ Tự động làm đẹp</button>
+        <button data-ai="wb">🎨 Cân bằng màu trắng</button>
+        <button data-ai="denoise">🧹 Khử nhiễu thông minh</button>
+        <button data-ai="sharp">🔍 Làm nét ảnh</button>
+      </div>
+
+      <h2>Bộ lọc</h2>
+      <div class="filters">
+        <button data-filter="none" class="active">Gốc</button>
+        <button data-filter="bw">Đen trắng</button>
+        <button data-filter="sepia">Cổ điển</button>
+      </div>
+
+      <h2>Điều chỉnh</h2>
+      <div class="slider"><label>Độ sáng <span id="v-brightness">0</span></label>
+        <input type="range" class="adj" id="brightness" min="-100" max="100" value="0"></div>
+      <div class="slider"><label>Tương phản <span id="v-contrast">0</span></label>
+        <input type="range" class="adj" id="contrast" min="-100" max="100" value="0"></div>
+      <div class="slider"><label>Độ bão hòa <span id="v-saturation">0</span></label>
+        <input type="range" class="adj" id="saturation" min="-100" max="100" value="0"></div>
+      <div class="slider"><label>Tông ấm / lạnh <span id="v-warmth">0</span></label>
+        <input type="range" class="adj" id="warmth" min="-100" max="100" value="0"></div>
+      <div class="slider"><label>Làm nét <span id="v-sharpen">0</span></label>
+        <input type="range" class="adj" id="sharpen" min="0" max="100" value="0"></div>
+      <div class="slider"><label>Khử nhiễu <span id="v-denoise">0</span></label>
+        <input type="range" class="adj" id="denoise" min="0" max="100" value="0"></div>
+
+      <h2>Xoay / lật</h2>
+      <div class="grid2">
+        <button id="rotateBtn">↻ Xoay 90°</button>
+        <button id="flipBtn">⇋ Lật ngang</button>
+      </div>
+    </aside>
+  </main>
+
+  <input type="file" id="fileInput" accept="image/*" hidden>
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
