@@ -317,28 +317,34 @@ footer {
 }
 
 /* ===== 10. ĐIỆN THOẠI (màn hình nhỏ hơn 768px) ===== */
+
 @media (max-width: 768px) {
-  /* hiện nút ☰, ẩn menu */
-  #menuBtn {
-    display: block;
-  }
 
-  nav {
-    display: none;
-    flex-direction: column;
-  }
-
-  /* bấm ☰ thì JS thêm class "open" để hiện menu */
-  nav.open {
-    display: flex;
-  }
-
-  /* header xếp dọc cho dễ nhìn */
   header {
     flex-wrap: wrap;
   }
 
-  /* hero và giới thiệu xếp thành 1 cột */
+  /* Nút 3 gạch */
+  #menuBtn {
+    display: block;
+  }
+
+  /* Menu mặc định ẩn */
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+  }
+
+  /* Khi bấm nút thì menu xổ xuống */
+  nav.open {
+    display: flex;
+  }
+
+  /* Hero và giới thiệu xếp thành 1 cột */
   .hero {
     flex-direction: column-reverse;
     text-align: center;
@@ -351,19 +357,16 @@ footer {
   .avatar {
     width: 140px;
     height: 140px;
-    font-size: 40px;
   }
 
   .two {
     flex-direction: column;
   }
 
-  /* thẻ rộng hết hàng */
   .card {
     width: 100%;
   }
 }
-
 
 
 
